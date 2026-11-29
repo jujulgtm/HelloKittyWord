@@ -1,0 +1,21 @@
+Jogo baseado no tutorial Mario Jump — Manual do Dev
+https://www.youtube.com/watch?v=r9buAwVBDhA
+
+Nesta versão completa, jogo.html, css/jogo.css e js/jogo.js já estão integrados ao site. Não é necessário copiar nenhum código. Não substitua style.css ou script.js do site para personalizar o jogo.
+Troque os quatro arquivos temporários em assets/sprites mantendo nomes e extensões: mario.webp (personagem), pipe.png (obstáculo), clouds.png (nuvens), game-over.png (personagem após colisão).
+Use transparência e dimensões proporcionais às temporárias para preservar os limites de colisão do tutorial. Se necessário, ajuste os limites depois.
+Abra jogo.html no Live Server, clique em Jogar para começar, pressione qualquer tecla para pular e, após perder, clique em Jogar novamente ou Voltar ao início. O tutorial não tem controles por toque ou responsividade completa. Mantive a mecânica, as cores originais sem o log de depuração. Alterei caminhos, escopo do reset CSS, título e integração com o cabeçalho. A transcrição é reconstruída de quadros do vídeo, não uma cópia certificada do repositório. O início do movimento do obstáculo foi reconstruído como -80px; confira no original. Credite o tutorial e confirme a licença antes de publicar.
+
+A tela de abertura usa uma classe CSS para pausar as animações e um evento de clique que inicia o intervalo de colisão. Nenhuma imagem precisa ser substituída novamente se você já personalizou o projeto.
+
+
+Fundo da tela de abertura: substitua `assets/imagens/fundo-jogo.png` pela sua imagem PNG (preferencialmente horizontal, por exemplo 1440 × 700 px). O CSS em `.tela-inicio` centraliza e preenche a área; a camada rosa-clara semitransparente de 55% ajuda na leitura do título e do botão. A imagem aparece somente antes de clicar em Jogar. Ajuste a opacidade no `linear-gradient` se desejar.
+
+
+Reinício: depois da colisão, o botão Jogar novamente restaura o personagem, o obstáculo e o intervalo de verificação de colisões. Voltar ao início retorna à abertura com a imagem fundo-jogo.png. Não é necessário recarregar a página.
+
+ATUALIZAÇÃO MOBILE
+- Computador: Espaço ou seta para cima; também é possível clicar no cenário.
+- Celular: toque no cenário ou use o botão Pular durante a partida.
+- O CSS ajusta as dimensões e o JavaScript mede os sprites na tela para detectar colisões.
+- A abertura, o reinício e o retorno ao início foram mantidos.

@@ -1,0 +1,181 @@
+.game-board, .game-board * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Mantém as dimensões do tutorial apesar do CSS geral do site. */
+.game-board img {
+    max-width: none;
+    image-rendering: pixelated;
+}
+
+.game-board {
+    width: 100%;
+    height: clamp(320px, 65vh, 500px);
+    --largura-obstaculo: 80px;
+    --largura-personagem: 150px;
+    --altura-pulo: 180px;
+    --tempo-obstaculo: 1.5s;
+    --largura-nuvens: 550px;
+    border-bottom: 15px solid #C8336B;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#FACCE0, #FFF5F8);
+}
+
+.pipe {
+    position: absolute;
+    bottom: 0;
+    width: var(--largura-obstaculo);
+    right: calc(-1 * var(--largura-obstaculo));
+    animation: pipe-animation var(--tempo-obstaculo) infinite linear;
+}
+
+.mario {
+    width: var(--largura-personagem);
+    left: 0;
+    position: absolute;
+    bottom: 0;
+}
+
+.jump {
+    animation: jump 500ms ease-out;
+}
+
+.clouds {
+    position: absolute;
+    width: var(--largura-nuvens);
+    top: 8px;
+    animation: clouds-animation 20s infinite linear;
+}
+
+@keyframes pipe-animation {
+    from { right: calc(-1 * var(--largura-obstaculo)); }
+    to { right: 100%; }
+}
+
+@keyframes jump {
+    0% { bottom: 0; }
+    40% { bottom: var(--altura-pulo); }
+    50% { bottom: var(--altura-pulo); }
+    60% { bottom: var(--altura-pulo); }
+    100% { bottom: 0; }
+}
+
+@keyframes clouds-animation {
+    from { right: calc(-1 * var(--largura-nuvens)); }
+    to { right: 100%; }
+}
+
+/* Tela de abertura: as animações ficam paradas até clicar em Jogar. */
+.aguardando .pipe {
+    animation: none;
+}
+
+.aguardando .clouds {
+    animation-play-state: paused;
+}
+
+.tela-inicio {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px;
+    text-align: center;
+    /* Troque fundo-jogo.png pela sua imagem de abertura. */
+    background-color: #FFF5F8;
+    background-image: linear-gradient(rgba(255, 245, 248, 0.55), rgba(255, 245, 248, 0.55)),
+        url('../assets/imagens/fundo-jogo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Garante que a abertura desapareça ao clicar em Jogar. */
+.tela-inicio[hidden] {
+    display: none;
+}
+
+.tela-inicio .laco-jogo {
+    width: 80px;
+    height: auto;
+}
+
+.tela-inicio h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(18px, 3vw, 34px);
+    line-height: 1.65;
+    max-width: 100%;
+}
+
+.tela-inicio p {
+    font-size: clamp(14px, 2vw, 20px);
+}
+
+.tela-inicio .botao {
+    border: 0;
+    padding: 12px 32px;
+    font-family: var(--fonte-texto);
+    cursor: pointer;
+}
+
+.tela-inicio .botao:focus-visible {
+    outline: 3px solid var(--titulo);
+    outline-offset: 4px;
+}
+
+/* Tela de fim: preserva a visão do cenário atrás da mensagem. */
+.tela-fim {
+    background: rgba(255, 245, 248, 0.92);
+    gap: 16px;
+}
+
+.tela-fim h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(20px, 3vw, 34px);
+    line-height: 1.6;
+}
+
+#voltar-inicio {
+    background: #FFFFFF;
+    color: #C8336B;
+    border: 1px solid #C8336B;
+}
+
+/* Botão de toque e tamanhos proporcionais em telas menores. */
+#pular {
+    display: none;
+    width: min(100%, 360px);
+    margin: 16px auto 0;
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.game-board:not(.aguardando) { touch-action: manipulation; }
+.mario.perdeu { width: calc(var(--largura-personagem) * 0.5); }
+@media (max-width: 768px) {
+    .game-board {
+        --largura-obstaculo: clamp(38px, 10vw, 64px);
+        --largura-personagem: clamp(68px, 19vw, 120px);
+        --altura-pulo: clamp(100px, 30vw, 160px);
+        --largura-nuvens: clamp(210px, 72vw, 420px);
+        --tempo-obstaculo: 1.8s;
+        height: clamp(300px, 52vh, 420px);
+        border-bottom-width: 10px;
+    }
+    .tela-inicio { gap: 12px; padding: 12px; }
+    .tela-inicio .laco-jogo { width: 56px; }
+    .tela-inicio h1, .tela-fim h2 { font-size: clamp(14px, 4vw, 23px); }
+    .tela-inicio .botao { font-size: 16px; padding: 10px 18px; }
+    #pular:not([hidden]) { display: flex; min-height: 48px; }
+}
+@media (pointer: coarse) {
+    #pular:not([hidden]) { display: flex; min-height: 48px; }
+}

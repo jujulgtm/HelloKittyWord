@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curiosidades | Universo Hello Kitty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <a class="logo" href="index.html">
+            <img src="assets/imagens/laco.png" alt="" width="80" height="50">
+            <span>Universo Hello Kitty</span>
+        </a>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="personagens.html" class="ativo">Personagens</a>
+            <a href="jogo.html">Jogo</a>
+        </nav>
+    </header>
+    <main class="pagina pagina-detalhes">
+        <article id="detalhes" class="detalhes" hidden>
+            <img id="imagem-detalhe" class="imagem-detalhe" alt="">
+            <div class="detalhes-texto">
+                <p class="etiqueta">ALÉM DO LAÇO</p>
+                <h1 id="nome-personagem"></h1>
+                <h2 id="chamada"></h2>
+                <p id="descricao" class="descricao"></p>
+                <section id="fatos" class="fatos" aria-label="Curiosidades"></section>
+                <a class="botao botao-voltar" href="personagens.html">Voltar aos personagens</a>
+            </div>
+        </article>
+        <section id="nao-encontrado" class="mensagem" hidden>
+            <h1>Personagem não encontrado</h1>
+            <p>Escolha um dos seis personagens para conhecer suas curiosidades.</p>
+            <a class="botao" href="personagens.html">Voltar aos personagens</a>
+        </section>
+        <noscript><p>Ative o JavaScript para visualizar as curiosidades.</p></noscript>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

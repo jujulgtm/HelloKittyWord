@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Kitty Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/jogo.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <a class="logo" href="index.html">
+            <img src="assets/imagens/laco.png" alt="" width="80" height="50">
+            <span>Universo Hello Kitty</span>
+        </a>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="personagens.html">Personagens</a>
+            <a href="jogo.html" class="ativo" aria-current="page">Jogo</a>
+        </nav>
+    </header>
+    <main id="jogo" class="pagina">
+        <!-- Mecânica do tutorial Mario Jump — Manual do Dev. -->
+        <div class="game-board aguardando" tabindex="-1" aria-label="Área do jogo">
+            <!-- A tela inicial fica sobre o cenário até o clique. -->
+            <section class="tela-inicio" aria-labelledby="titulo-jogo">
+                <img class="laco-jogo" src="assets/imagens/laco.png" alt="">
+                <h1 id="titulo-jogo">Hello Kitty Adventure</h1>
+                <p>Pressione Espaço ou ↑, ou toque na tela para pular!</p>
+                <button type="button" id="jogar" class="botao">Jogar</button>
+            </section>
+            <!-- Aparece somente quando o personagem colide. -->
+            <section class="tela-inicio tela-fim" hidden aria-labelledby="titulo-fim">
+                <h2 id="titulo-fim">Game Over</h2>
+                <p>Que tal tentar novamente?</p>
+                <button type="button" id="reiniciar" class="botao">Jogar novamente</button>
+                <button type="button" id="voltar-inicio" class="botao">Voltar ao início</button>
+            </section>
+            <img src="assets/sprites/clouds.png" class="clouds" alt="">
+            <img src="assets/sprites/mario.webp" class="mario" alt="Personagem">
+            <img src="assets/sprites/pipe.png" class="pipe" alt="Obstáculo">
+        </div>
+        <button type="button" id="pular" class="botao" hidden>↑ Pular</button>
+    </main>
+    <script src="js/jogo.js"></script>
+</body>
+</html>
