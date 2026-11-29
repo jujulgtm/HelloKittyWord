@@ -17,6 +17,7 @@
     --largura-personagem: 150px;
     --altura-pulo: 180px;
     --tempo-obstaculo: 1.5s;
+    --tempo-pulo: 500ms;
     --largura-nuvens: 550px;
     border-bottom: 15px solid #C8336B;
     margin: 0 auto;
@@ -41,7 +42,7 @@
 }
 
 .jump {
-    animation: jump 500ms ease-out;
+    animation: jump var(--tempo-pulo) ease-out;
 }
 
 .clouds {
@@ -166,10 +167,15 @@
         --largura-personagem: clamp(68px, 19vw, 120px);
         --altura-pulo: clamp(100px, 30vw, 160px);
         --largura-nuvens: clamp(210px, 72vw, 420px);
-        --tempo-obstaculo: 1.8s;
+        --tempo-obstaculo: 1.1s;
+        --tempo-pulo: 420ms;
         height: clamp(300px, 52vh, 420px);
         border-bottom-width: 10px;
     }
+    /* Transform evita recalcular o posicionamento a cada quadro no celular. */
+    .pipe { animation-name: pipe-mobile; }
+    .jump { animation-name: jump-mobile; }
+    .game-board:not(.aguardando), #pular { touch-action: none; }
     .tela-inicio { gap: 12px; padding: 12px; }
     .tela-inicio .laco-jogo { width: 56px; }
     .tela-inicio h1, .tela-fim h2 { font-size: clamp(14px, 4vw, 23px); }
@@ -178,4 +184,15 @@
 }
 @media (pointer: coarse) {
     #pular:not([hidden]) { display: flex; min-height: 48px; }
+}
+
+/* Movimento mobile: a distância acompanha a largura real do cenário. */
+@keyframes pipe-mobile {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-1 * (var(--largura-tabuleiro, 100vw) + var(--largura-obstaculo)))); }
+}
+
+@keyframes jump-mobile {
+    0%, 100% { transform: translateY(0); }
+    30%, 50%, 70% { transform: translateY(calc(-1 * var(--altura-pulo))); }
 }

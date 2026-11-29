@@ -9,20 +9,26 @@ const botaoVoltar = document.querySelector('#voltar-inicio');
 const botaoPular = document.querySelector('#pular');
 
 let jogando = false;
-let tempoPulo;
 let loop;
 
 const jump = () => {
     if (!jogando || mario.classList.contains('jump')) return;
     mario.classList.add('jump');
-    tempoPulo = setTimeout(() => mario.classList.remove('jump'), 500);
 };
+
+// Libera o próximo pulo assim que a animação termina.
+mario.addEventListener('animationend', () => mario.classList.remove('jump'));
+
+function ajustarLargura() {
+    tabuleiro.style.setProperty('--largura-tabuleiro', `${tabuleiro.clientWidth}px`);
+}
+ajustarLargura();
+window.addEventListener('resize', ajustarLargura);
 
 // Restaura as imagens e animações para uma nova partida.
 function prepararJogo() {
     jogando = false;
-    clearInterval(loop);
-    clearTimeout(tempoPulo);
+    cancelAnimationFrame(loop);
     tabuleiro.classList.add('aguardando');
     mario.classList.remove('jump', 'perdeu');
     mario.removeAttribute('style');
@@ -42,11 +48,13 @@ function iniciarJogo() {
     jogando = true;
     botaoPular.hidden = false;
     tabuleiro.focus({ preventScroll: true });
-    loop = setInterval(verificarColisao, 10);
+    ajustarLargura();
+    loop = requestAnimationFrame(verificarColisao);
 }
 
 // As medidas reais acompanham o tamanho dos sprites em qualquer tela.
 function verificarColisao() {
+    if (!jogando) return;
     const personagem = mario.getBoundingClientRect();
     const obstaculo = pipe.getBoundingClientRect();
     const margem = personagem.width * 0.15;
@@ -56,22 +64,24 @@ function verificarColisao() {
         personagem.top < obstaculo.bottom;
 
     if (bateu) {
-        const posicao = pipe.offsetLeft;
-        const altura = getComputedStyle(mario).bottom;
+        const area = tabuleiro.getBoundingClientRect();
+        const posicao = obstaculo.left - area.left;
+        const altura = area.top + tabuleiro.clientHeight - personagem.bottom;
         pipe.style.animation = 'none';
         pipe.style.left = `${posicao}px`;
         pipe.style.right = 'auto';
         mario.style.animation = 'none';
-        mario.style.bottom = altura;
+        mario.style.bottom = `${altura}px`;
         mario.src = 'assets/sprites/game-over.png';
         mario.classList.add('perdeu');
         jogando = false;
-        clearTimeout(tempoPulo);
-        clearInterval(loop);
+        cancelAnimationFrame(loop);
         tabuleiro.classList.add('aguardando');
         botaoPular.hidden = true;
         telaFim.hidden = false;
         botaoReiniciar.focus({ preventScroll: true });
+    } else {
+        loop = requestAnimationFrame(verificarColisao);
     }
 }
 
@@ -84,7 +94,11 @@ function voltarInicio() {
 botaoJogar.addEventListener('click', iniciarJogo);
 botaoReiniciar.addEventListener('click', iniciarJogo);
 botaoVoltar.addEventListener('click', voltarInicio);
-botaoPular.addEventListener('click', jump);
+botaoPular.addEventListener('pointerdown', jump);
+// O clique por teclado ou tecnologia assistiva também funciona.
+botaoPular.addEventListener('click', (evento) => {
+    if (evento.detail === 0) jump();
+});
 // Um toque na área do jogo também faz a personagem pular.
 tabuleiro.addEventListener('pointerdown', jump);
 document.addEventListener('keydown', (evento) => {
